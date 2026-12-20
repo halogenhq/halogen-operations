@@ -4,10 +4,10 @@ What an application does outside its requests, in a [Halogen](https://github.com
 
 ## Installation
 
-Add the module to your application:
+The module has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and Laravel for Go 0.4. Add it at the commit of its own `release/0.5`, since `go get` takes no branch with a slash in its name:
 
 ```shell
-go get github.com/halogenhq/halogen-operations/go@main
+go get "github.com/halogenhq/halogen-operations/go@$(git ls-remote https://github.com/halogenhq/halogen-operations release/0.5 | cut -f1)"
 ```
 
 Say who sees the queued work and who changes it. The queue serves every tenant, so answer for your own staff:
