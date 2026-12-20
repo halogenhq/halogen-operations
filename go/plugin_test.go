@@ -111,6 +111,8 @@ func newApp(t testing.TB, options ...laraveltest.Option) *laraveltest.Client {
 	env := laraveltest.Env(map[string]string{
 		"DATABASE_URL":   cmp.Or(os.Getenv("DATABASE_URL"), "sqlite::memory:"),
 		"WORKFLOW_STORE": "database",
+		// No Redis answers here, whatever the machine runs on the default port.
+		"REDIS_URL": "redis://127.0.0.1:1",
 	})
 
 	return laraveltest.New(t, laravel.Options{
