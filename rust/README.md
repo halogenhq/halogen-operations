@@ -7,7 +7,7 @@ What an application does outside its requests, in a [Halogen](https://github.com
 The crate has no release yet, so add it to your application from its repository:
 
 ```shell
-cargo add halogen-operations --git https://github.com/halogenhq/halogen-operations --branch release/0.5
+cargo add halogen-operations --git https://github.com/halogenhq/halogen-operations --branch release/0.5 --branch release/0.5
 ```
 
 Say who sees the queued work and who changes it. The queue serves every tenant, so answer for your own staff:
