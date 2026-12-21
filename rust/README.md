@@ -1,13 +1,13 @@
 # halogen-operations
 
-What an application does outside its requests, in a [Halogen](https://github.com/halogenhq/halogen) panel: how much waits on its queues, the jobs that failed for good, the batches, the runs of the workflows and the scheduled tasks. The [repository's README](https://github.com/halogenhq/halogen-operations#readme) says what each page shows, what it keeps out and where the editions differ.
+What an application does outside its requests, in a [Halogen](https://github.com/halogenhq/halogen) panel: how much waits on its queues, the jobs that failed for good, the batches, the runs of the workflows and the scheduled tasks. The [repository's README](https://github.com/halogenhq/halogen-operations#readme) says what each page shows, what it keeps out and where the languages differ.
 
 ## Installation
 
-The crate has no release yet, so add it to your application from its repository:
+The crate requires Halogen 0.5 on Laravel 0.4:
 
 ```shell
-cargo add halogen-operations --git https://github.com/halogenhq/halogen-operations --branch release/0.5
+cargo add halogen-operations
 ```
 
 Say who sees the queued work and who changes it. The queue serves every tenant, so answer for your own staff:
@@ -47,7 +47,7 @@ The pages read the tables that your application has: the failed jobs and the bat
 
 ## Languages
 
-The plugin speaks English and Vietnamese, from `lang/en.json` and `lang/vi.json`. An application can't give it another language yet, which waits on [laravel/rust-framework#1293](https://github.com/laravel/rust-framework/issues/1293).
+The plugin speaks English and Vietnamese, from `lang/en.json` and `lang/vi.json`. An application rewords the catalog, or gives it another locale, with the panel's `catalog_translations::<OperationsText>(locale, json)`.
 
 ## The Schedule page
 
@@ -100,8 +100,6 @@ DATABASE_URL=mariadb://root@127.0.0.1/operations cargo test
 ```
 
 halogen enables laravel-rust's `database` feature, which compiles only beside a driver, and leaves the driver to the application. The tests take SQLite's, PostgreSQL's and MySQL's, which serves MariaDB too, from the dev-dependencies, and a check of the crate alone takes SQLite's through the `database-sqlite` feature, as its workflows and docs.rs do.
-
-crates.io trusts the `release` workflow once it has the crate, so publish the first version by hand with an API token, before its tag. Then name the repository, `release.yml` and the `release` environment as the crate's trusted publisher.
 
 ## License
 
