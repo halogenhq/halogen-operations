@@ -1,13 +1,13 @@
 # halogen-operations
 
-What an application does outside its requests, in a [Halogen](https://github.com/halogenhq/halogen) panel: how much waits on its queues, the jobs that failed for good, the batches, the runs of the workflows and the scheduled tasks. The [repository's README](../README.md) says what each page shows, what it keeps out and where the editions differ.
+What an application does outside its requests, in a [Halogen](https://github.com/halogenhq/halogen) panel: how much waits on its queues, the jobs that failed for good, the batches, the runs of the workflows and the scheduled tasks. The [repository's README](../README.md) says what each page shows, what it keeps out and where the languages differ.
 
 ## Installation
 
-The module has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and Laravel for Go 0.4. Add it at the commit of its own `release/0.5`, since `go get` takes no branch with a slash in its name:
+The module requires Halogen 0.5 on Laravel 0.4:
 
 ```shell
-go get "github.com/halogenhq/halogen-operations/go@$(git ls-remote https://github.com/halogenhq/halogen-operations release/0.5 | cut -f1)"
+go get github.com/halogenhq/halogen-operations/go@v0.1.0
 ```
 
 Say who sees the queued work and who changes it. The queue serves every tenant, so answer for your own staff:
@@ -58,7 +58,9 @@ On MySQL and MariaDB, the package's second migration fails, since it names a for
 
 ## Compatibility
 
-The module has no release yet, since it requires a commit of Halogen, whose Go edition has none. Both follow once Halogen tags it.
+| github.com/halogenhq/halogen-operations/go | halogenhq.dev/halogen |
+|---|---|
+| v0.1 | v0.5 |
 
 The `compatibility` workflow runs the [plugin directory](https://github.com/halogenhq/plugins)'s check on the version that `go.mod` requires.
 
